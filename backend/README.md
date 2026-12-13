@@ -20,10 +20,10 @@ API and a stateless MCP endpoint for AI agents.
 ## Getting started
 
 ```bash
-npm install
+pnpm install
 cp .dev.vars.example .dev.vars   # set TUS_API_BASE_URL and TUS_API_PASSWORD
-npm run dev                      # start the local Worker (watch mode)
-npm run typecheck                # typecheck
+pnpm run dev                     # start the local Worker (watch mode)
+pnpm run typecheck               # typecheck
 ```
 
 The local server listens on `http://localhost:8787`.
