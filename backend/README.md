@@ -53,7 +53,8 @@ uploads `static/` as Workers Assets. Production is available at
 
 Cloudflare Workers Builds also deploys on every push to `main`. Set the deploy
 command of the `tus` Worker to `pnpm run deploy` in **Settings → Builds**; the
-build fails if it still calls the old Wrangler command.
+build fails if it still calls the old Wrangler command. For non-production
+branches set the deploy command to `pnpm exec cf previews deploy`.
 
 ## API overview
 
