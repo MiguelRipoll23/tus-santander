@@ -2,7 +2,6 @@ name: Deploy Staging
 
 on:
   pull_request:
-  pull_request_target:
   workflow_call:
     inputs:
       github-ref:
@@ -12,9 +11,10 @@ on:
 jobs:
   deploy-staging:
     name: Build & Deploy
-    if: |
-      (github.event_name == 'pull_request_target' && github.actor == 'dependabot[bot]') ||
-      (github.event_name != 'pull_request_target' && github.actor != 'dependabot[bot]')
+    # GitHub blocks the `pull_request_target` trigger on public repositories by
+    # default, and Dependabot PRs get no secrets through `pull_request`, so they
+    # skip the staging deploy.
+    if: github.actor != 'dependabot[bot]'
     uses: ./.github/workflows/deploy-environment.yml
     secrets: inherit
     with:
