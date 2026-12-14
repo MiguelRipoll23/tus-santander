@@ -8,7 +8,7 @@ API and a stateless MCP endpoint for AI agents.
 ## Tech stack
 
 - [Cloudflare Workers](https://workers.cloudflare.com) runtime
-- [Wrangler](https://developers.cloudflare.com/workers/wrangler/) CLI for local
+- [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`) for local
   development and deployment
 - [Hono](https://hono.dev) web framework with `@hono/zod-openapi` (OpenAPI 3.1 docs)
 - [MCP TypeScript SDK v2](https://github.com/modelcontextprotocol/typescript-sdk)
@@ -32,22 +32,23 @@ The local server listens on `http://localhost:8787`.
 
 | Variable            | Description                            |
 | ------------------- | -------------------------------------- |
-| `TUS_API_BASE_URL`  | Base URL of the TUS REST API (plain variable in `wrangler.jsonc`) |
+| `TUS_API_BASE_URL`  | Base URL of the TUS REST API (plain variable in `cloudflare.config.ts`) |
 | `TUS_API_PASSWORD`  | Basic auth password for the TUS API (Worker secret) |
 
 Locally these are read from `.dev.vars`. In Cloudflare they are provided by the
-`vars` block in `wrangler.jsonc` and by `wrangler secret put`.
+`env` block in `cloudflare.config.ts` and by `cf workers secrets update`.
 
 ## Deployment
 
 ```bash
-npx wrangler login                       # once per machine
-npx wrangler secret put TUS_API_PASSWORD # once, or when rotating the password
-npm run deploy
+cf auth login                     # once per machine
+# once, or when rotating the password
+cf workers secrets update TUS_API_PASSWORD --worker tus --type secret_text
+pnpm run deploy
 ```
 
-`npm run deploy` publishes the Worker named `tus` and uploads `static/` as
-Workers Assets. Production is available at
+`pnpm run deploy` runs `cf deploy`, which publishes the Worker named `tus` and
+uploads `static/` as Workers Assets. Production is available at
 `https://tus.miguelripoll23.workers.dev`.
 
 ## API overview
